@@ -24,45 +24,43 @@ The teacher checks, edits and saves every reply. Nothing is sent automatically.
 
 ## Screenshots
 
-### 1. The inbox after sorting
-Emails are grouped by what they need, and urgent ones come first.
+Click a title to see the screenshot.
 
+<details>
+<summary><b>1. The inbox after sorting.</b> Emails are grouped by what they need, and urgent ones come first.</summary>
+<br>
 <p align="center"><img src="screenshots/1-inbox-sorted.png" width="700" alt="Sorted inbox"></p>
+</details>
 
----
-
-### 2. One reply for all
-Several students asked the same thing, so one reply answers them all.
-
+<details>
+<summary><b>2. One reply for all.</b> Several students asked the same thing, so one reply answers them all.</summary>
+<br>
 <p align="center"><img src="screenshots/2-one-reply-for-all.png" width="700" alt="One reply for all"></p>
+</details>
 
----
-
-### 3. A personal reply written by AI
-The teacher still adds their own answer before saving.
-
+<details>
+<summary><b>3. A personal reply written by AI.</b> The teacher still adds their own answer before saving.</summary>
+<br>
 <p align="center"><img src="screenshots/3-ai-reply.png" width="700" alt="AI reply"></p>
+</details>
 
----
-
-### 4. Email drafts
-Saved replies wait here. Nothing is sent automatically.
-
+<details>
+<summary><b>4. Email drafts.</b> Saved replies wait here. Nothing is sent automatically.</summary>
+<br>
 <p align="center"><img src="screenshots/4-email-drafts.png" width="700" alt="Email drafts"></p>
+</details>
 
----
-
-### 5. Settings
-The teacher adds courses, course info and urgent words.
-
+<details>
+<summary><b>5. Settings.</b> The teacher adds courses, course info and urgent words.</summary>
+<br>
 <p align="center"><img src="screenshots/5-settings.png" width="700" alt="Settings"></p>
+</details>
 
----
-
-### 6. Try an email
-Write a test email and see how the helper would sort it.
-
+<details>
+<summary><b>6. Try an email.</b> Write a test email and see how the helper would sort it.</summary>
+<br>
 <p align="center"><img src="screenshots/6-try-an-email.png" width="700" alt="Try an email"></p>
+</details>
 
 ## Who decides what
 
