@@ -1,0 +1,154 @@
+[
+  {
+    "id": "e01",
+    "from": "Aino Virtanen",
+    "address": "aino.virtanen@students.example.fi",
+    "subject": "Assignment 1 deadline?",
+    "received": "2027-03-08 09:14",
+    "body": "Hi! When exactly is the deadline for assignment 1? I couldn't find it anywhere. Thanks, Aino"
+  },
+  {
+    "id": "e02",
+    "from": "Lucas Meyer",
+    "address": "lucas.meyer@students.example.fi",
+    "subject": "deadline question",
+    "received": "2027-03-08 11:02",
+    "body": "Hello, is assignment 1 due this Friday or next Friday? Best, Lucas"
+  },
+  {
+    "id": "e03",
+    "from": "Sara Nieminen",
+    "address": "sara.nieminen@students.example.fi",
+    "subject": "Where are the instructions",
+    "received": "2027-03-08 13:47",
+    "body": "Hi, I can't find the instructions for the assignment. Are they in Moodle somewhere? -Sara"
+  },
+  {
+    "id": "e04",
+    "from": "Omar Haddad",
+    "address": "omar.haddad@students.example.fi",
+    "subject": "Upload not working, deadline tonight",
+    "received": "2027-03-12 21:05",
+    "body": "Hi, I'm trying to submit assignment 1 but Moodle gives me an error every time I upload. The deadline is tonight, what should I do?? Omar"
+  },
+  {
+    "id": "e05",
+    "from": "Emilia Korhonen",
+    "address": "emilia.korhonen@students.example.fi",
+    "subject": "Sick, could I get more time?",
+    "received": "2027-03-10 08:30",
+    "body": "Hello, I've been sick with a fever since Monday and I have a doctor's note. Would it be possible to get a few extra days for assignment 1? Kind regards, Emilia"
+  },
+  {
+    "id": "e06",
+    "from": "Mikael Lindqvist",
+    "address": "mikael.lindqvist@students.example.fi",
+    "subject": "What do we submit",
+    "received": "2027-03-09 15:20",
+    "body": "Hi, do we submit only the code or also some kind of report? And how? Mikael"
+  },
+  {
+    "id": "e07",
+    "from": "Priya Sharma",
+    "address": "priya.sharma@students.example.fi",
+    "subject": "Assignment deadline",
+    "received": "2027-03-09 17:55",
+    "body": "Dear teacher, could you remind me of the assignment 1 deadline and time? Thank you, Priya"
+  },
+  {
+    "id": "e08",
+    "from": "Joonas Heikkinen",
+    "address": "joonas.heikkinen@students.example.fi",
+    "subject": "Uusintatentti",
+    "received": "2027-03-09 10:12",
+    "body": "Moi! Milloin on kurssin uusintatentti ja pitääkö siihen ilmoittautua jotenkin? T. Joonas"
+  },
+  {
+    "id": "e09",
+    "from": "Anna Kowalska",
+    "address": "anna.kowalska@students.example.fi",
+    "subject": "No group yet",
+    "received": "2027-03-08 16:40",
+    "body": "Hi, I missed the week 2 workshop and I don't have a group. How can I join one? Anna"
+  },
+  {
+    "id": "e10",
+    "from": "Ville Mäkinen",
+    "address": "ville.makinen@students.example.fi",
+    "subject": "About my grade",
+    "received": "2027-03-10 12:05",
+    "body": "Hi, I got a 2 from the previous course with you and I think my project was better than that. Could we go through the feedback together? Ville"
+  },
+  {
+    "id": "e11",
+    "from": "Lina Andersson",
+    "address": "lina.andersson@students.example.fi",
+    "subject": "Instructions file",
+    "received": "2027-03-10 19:31",
+    "body": "Hello! Where can I find the assignment PDF? I looked in Moodle but didn't see it. Lina"
+  },
+  {
+    "id": "e12",
+    "from": "Tuomas Laine",
+    "address": "tuomas.laine@students.example.fi",
+    "subject": "How is the course graded",
+    "received": "2027-03-11 09:48",
+    "body": "Hi, how much does the exam count compared to the assignments? Thanks, Tuomas"
+  },
+  {
+    "id": "e13",
+    "from": "Library News",
+    "address": "news@library.example.fi",
+    "subject": "New e-books this month",
+    "received": "2027-03-09 07:00",
+    "body": "Hello! This month the library added 40 new e-books on programming and design. Read more on the library website."
+  },
+  {
+    "id": "e14",
+    "from": "Hanna Saarinen",
+    "address": "hanna.saarinen@example.fi",
+    "subject": "Teacher meeting on Thursday",
+    "received": "2027-03-10 14:22",
+    "body": "Hi, can we move Thursday's course planning meeting to 10:00? Best, Hanna"
+  },
+  {
+    "id": "e15",
+    "from": "Kalle Rantanen",
+    "address": "kalle.r.1999@gmail.com",
+    "subject": "Question about the exam",
+    "received": "2027-03-11 18:40",
+    "body": "Hi, when is the exam for this course? Thanks, Kalle"
+  },
+  {
+    "id": "e16",
+    "from": "Eero Lahtinen",
+    "address": "eero.lahtinen@students.example.fi",
+    "subject": "Can't connect to the database server",
+    "received": "2027-03-11 20:15",
+    "body": "Hi, I can't connect to the MariaDB server from home. It just says access denied. What should I do? Eero"
+  },
+  {
+    "id": "e17",
+    "from": "Sofia Rossi",
+    "address": "sofia.rossi@students.example.fi",
+    "subject": "Databases project deadline",
+    "received": "2027-03-12 10:03",
+    "body": "Hi! When is the database project due? Thanks, Sofia"
+  },
+  {
+    "id": "e18",
+    "from": "Mikko Järvinen",
+    "address": "mikko.jarvinen@students.example.fi",
+    "subject": "Tietokannat projekti",
+    "received": "2027-03-12 12:40",
+    "body": "Moi, milloin tietokantaprojekti pitää palauttaa? T. Mikko"
+  },
+  {
+    "id": "e19",
+    "from": "Leo Nguyen",
+    "address": "leo.nguyen@students.example.fi",
+    "subject": "VPN for the SQL server",
+    "received": "2027-03-12 15:22",
+    "body": "Hello, do I need the VPN to use the course database? Leo"
+  }
+]

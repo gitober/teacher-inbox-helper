@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Teacher Inbox Helper{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="{{ url_for('inbox') }}">Teacher Inbox Helper</a>
+      <nav>
+        <a href="{{ url_for('inbox') }}" class="{{ 'active' if request.endpoint in ('inbox', 'email_detail', 'group_detail') }}">Inbox</a>
+        <a href="{{ url_for('try_email') }}" class="{{ 'active' if request.endpoint == 'try_email' }}">Try an email</a>
+        <a href="{{ url_for('drafts') }}" class="{{ 'active' if request.endpoint == 'drafts' }}">Email drafts</a>
+        <a href="{{ url_for('settings_page') }}" class="{{ 'active' if request.endpoint == 'settings_page' }}">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="test-bar">
+    <div class="wrap test-inner">
+      <span><strong>Test version.</strong> The emails here are sample data, not real messages. Nothing is sent.</span>
+      <span class="ai-pill {{ 'on' if ai_ready else 'off' }}">{{ ai_message }}</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    {% for message in get_flashed_messages() %}
+      <div class="flash">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="wrap footer">
+    You check and save every reply yourself. Nothing is sent automatically.
+    · <a href="{{ url_for('about') }}">About &amp; privacy</a>
+  </footer>
+</body>
+</html>

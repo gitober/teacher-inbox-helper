@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}About & privacy · Teacher Inbox Helper{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>About &amp; privacy</h1>
+    <p class="muted">What the helper does, and what happens to the emails.</p>
+  </div>
+</div>
+
+<section class="card prose">
+  <h2>What it does</h2>
+  <p>The helper reads student emails, finds the ones your course info already answers and puts urgent and personal emails first. It writes reply drafts, and you check, edit and save every one yourself. Nothing is ever sent automatically.</p>
+
+  <h2>Where the AI runs</h2>
+  <p>The AI is a small language model ({{ model }}) that runs on this computer through Ollama. Emails are not sent to any outside AI service.</p>
+
+  <h2>What the AI sees</h2>
+  <ul>
+    <li>Only emails from student addresses, set on the Settings page. Colleagues' emails and newsletters never reach the AI.</li>
+    <li>The email's subject and message, with the student's name replaced by [Student]. You still see the name in the app.</li>
+    <li>The titles of your course info and the course names, so it can tell which one answers the email.</li>
+    <li>It never sees email addresses.</li>
+  </ul>
+
+  <h2>Who decides what</h2>
+  <ul>
+    <li><strong>The AI</strong> suggests the topic, the matching course info and a short summary, and writes a personal reply when you ask for one.</li>
+    <li><strong>The code</strong> checks every AI answer and decides what's urgent, using your urgent words. Replies to common questions use your course info word for word.</li>
+    <li><strong>You</strong> decide everything else, like extensions and grades. AI replies that promise these are blocked.</li>
+  </ul>
+
+  <h2>What is saved</h2>
+  <p>Your settings, the sorting results and your saved drafts are kept in a private folder on this computer (the app's <code>instance</code> folder), not in the code or on GitHub. <strong>Start over</strong> clears the results and drafts.</p>
+
+  <h2>This version</h2>
+  <p>This is a test version. All emails and course info are sample data, and it isn't connected to real email or Moodle.</p>
+</section>
+{% endblock %}

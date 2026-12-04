@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ email.subject }} · Teacher Inbox Helper{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('inbox') }}">← Back to inbox</a></p>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Student email</h2>
+    <p class="meta"><strong>{{ email.from }}</strong> · {{ email.received }}</p>
+    <p class="meta">Subject: {{ email.subject }}</p>
+    <div class="email-body">{{ email.body }}</div>
+
+    <h3>What the helper found</h3>
+    <ul class="facts">
+      <li><span>Course</span> {{ course_names.get(result.course_id) or 'Not clear from the email' }}</li>
+      <li><span>Topic</span> {{ categories[result.category] }}</li>
+      <li><span>How urgent</span>
+        {% if result.urgency == 'high' %}<strong class="urgent">Urgent:</strong> the email mentions "{{ result.urgent_word }}".
+        {% elif result.urgency == 'normal' %}Normal
+        {% else %}Not urgent{% endif %}
+      </li>
+      <li><span>In short</span> {{ result.summary }}</li>
+      <li><span>Answer comes from</span>
+        {% if item %}Your course info: {{ item.title }}{% else %}You. Your course info doesn't answer this one.{% endif %}
+      </li>
+    </ul>
+    {% if result.note %}<p class="muted small">{{ result.note }}</p>{% endif %}
+
+    {% if related %}
+      <h3>Course rule that may help you decide</h3>
+      <div class="email-body"><strong>{{ related.title }}.</strong> {{ related.text }}</div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Reply draft</h2>
+
+    {% if decision %}
+      <p class="tag {{ decision.status }}">{{ decision.status|status_label }} · {{ decision.decided_at }}</p>
+      {% if decision.final_text %}<div class="email-body">{{ decision.final_text }}</div>{% endif %}
+      {% if decision.status == 'rejected' %}
+        <p class="muted small">You chose not to use the draft. You can still write a reply.</p>
+        <form method="post" action="{{ url_for('new_reply', email_id=email.id) }}">
+          <button class="btn primary">Write a new reply</button>
+        </form>
+      {% endif %}
+    {% else %}
+      {% if result.draft_source == 'ai' %}
+        <p class="label ai">Written by AI, so check it carefully. You can edit the reply before saving.</p>
+      {% elif result.draft_source == 'edited' %}
+        <p class="label rules">Your saved reply. Edit it and save it again when you're ready.</p>
+      {% elif result.draft_source == 'course_info' %}
+        <p class="label rules">Written from your course info, so the facts are correct. You can edit the reply before saving.</p>
+      {% else %}
+        <p class="label rules">You can edit the reply before saving. Add your answer where it says {{ placeholder }}, or let AI write a personal reply.</p>
+      {% endif %}
+      <form method="post" action="{{ url_for('decide_email', email_id=email.id) }}">
+        <textarea name="reply" rows="12">{{ result.draft_reply }}</textarea>
+        <div class="actions">
+          <button class="btn primary" name="action" value="approve">Save to email drafts</button>
+          <button class="btn ghost" name="action" value="reject">Don't use this draft</button>
+        </div>
+      </form>
+      {% if result.needs_teacher and result.draft_source != 'ai' %}
+        <form method="post" action="{{ url_for('ai_draft', email_id=email.id) }}" class="ai-draft"
+              onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = 'AI is writing your reply…'; this.querySelector('.hint').textContent = 'This can take up to a minute. Please keep this page open.';">
+          <button class="btn" {{ 'disabled' if not ai_ready }}>Let AI write a personal reply</button>
+          <span class="muted small hint">{% if ai_ready %}Takes up to a minute.{% else %}Needs AI to be on.{% endif %}</span>
+        </form>
+      {% elif result.draft_source == 'course_info' %}
+        <p class="muted small ai-draft">This reply uses your course info word for word, so the facts are correct. No AI needed.</p>
+      {% endif %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

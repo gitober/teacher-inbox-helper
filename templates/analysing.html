@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Sorting… · Teacher Inbox Helper{% endblock %}
+{% block content %}
+<meta http-equiv="refresh" content="2">
+<div class="empty">
+  <h1>Sorting your emails…</h1>
+  <p>{{ progress.done }} of {{ progress.total }} emails done.</p>
+  <div class="bar"><div style="width: {{ (100 * progress.done / progress.total)|round|int }}%"></div></div>
+  <p class="muted">This can take a few minutes on a laptop, and the first email is the slowest. You only need to do it once, because the results are saved. This page updates by itself.</p>
+</div>
+{% endblock %}

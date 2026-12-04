@@ -1,0 +1,192 @@
+{
+  "teacher": "[Teacher name]",
+  "student_domains": [
+    "students.example.fi"
+  ],
+  "urgent_words": [
+    "today",
+    "tonight",
+    "tomorrow",
+    "urgent",
+    "asap",
+    "right now",
+    "tänään",
+    "tänä iltana",
+    "huomenna",
+    "kiire",
+    "heti"
+  ],
+  "courses": [
+    {
+      "id": "web-app",
+      "name": "Web Application Development",
+      "keywords": [
+        "web application",
+        "web app",
+        "webdev",
+        "assignment 1",
+        "assignment"
+      ],
+      "extension_item": "late-policy",
+      "items": [
+        {
+          "id": "a1-deadline",
+          "title": "Assignment 1 deadline",
+          "text": "Assignment 1 is due on Friday 12 March 2027 at 23:59. Submit it in the course Moodle under \"Assignment 1\".",
+          "keywords": [
+            "deadline",
+            "due",
+            "when",
+            "friday",
+            "määräaika",
+            "palautus"
+          ]
+        },
+        {
+          "id": "instructions",
+          "title": "Where to find assignment instructions",
+          "text": "All assignment instructions are in Moodle in the section \"Week 3: Assignments\". The PDF there has the full requirements and grading criteria.",
+          "keywords": [
+            "instruction",
+            "pdf",
+            "find",
+            "where",
+            "ohje"
+          ]
+        },
+        {
+          "id": "submission",
+          "title": "What to submit",
+          "text": "Submit a link to your GitHub repository and a short PDF report (1-2 pages). Make sure the repository is public or that the teacher has access.",
+          "keywords": [
+            "submit",
+            "report",
+            "code",
+            "palauta"
+          ]
+        },
+        {
+          "id": "late-policy",
+          "title": "Late submissions",
+          "text": "Late submissions are accepted up to 3 days after the deadline, with the grade lowered by one. Extensions for other reasons, such as illness, are decided by the teacher case by case.",
+          "keywords": [
+            "late",
+            "extra days",
+            "more time",
+            "extension",
+            "myöhä",
+            "lisäaika"
+          ]
+        },
+        {
+          "id": "grading",
+          "title": "Grading",
+          "text": "The course is graded 0-5. Assignments count for 60% and the exam for 40%. Grades are published in Moodle about two weeks after the deadline.",
+          "keywords": [
+            "grade",
+            "graded",
+            "count",
+            "arvosana",
+            "arviointi"
+          ]
+        },
+        {
+          "id": "exam",
+          "title": "Exam and retake",
+          "text": "The exam is on Tuesday 6 April 2027. The retake is on Tuesday 4 May 2027. Register for the retake in OMA at least one week before.",
+          "keywords": [
+            "exam",
+            "retake",
+            "tentti",
+            "uusinta"
+          ]
+        },
+        {
+          "id": "teams",
+          "title": "Group work",
+          "text": "Groups of three are formed in the Week 2 workshop. If you missed it, join the group list in Moodle and the teacher will place you in a group.",
+          "keywords": [
+            "group",
+            "team",
+            "ryhmä"
+          ]
+        },
+        {
+          "id": "it-help",
+          "title": "Login and Moodle problems",
+          "text": "For login or Moodle problems, contact the IT helpdesk through the intranet. If the problem stops you from submitting on time, send the teacher a screenshot of the error before the deadline.",
+          "keywords": [
+            "error",
+            "upload",
+            "login",
+            "log in",
+            "not working",
+            "virhe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases",
+      "keywords": [
+        "databases",
+        "database",
+        "sql",
+        "mariadb",
+        "tietokanta",
+        "tietokannat"
+      ],
+      "extension_item": "db-late",
+      "items": [
+        {
+          "id": "db-project",
+          "title": "Database project deadline",
+          "text": "The database project is due on Friday 19 March 2027 at 23:59. Return it in the Databases Moodle under \"Project\".",
+          "keywords": [
+            "project",
+            "projekti",
+            "deadline",
+            "due",
+            "palauttaa"
+          ]
+        },
+        {
+          "id": "db-server",
+          "title": "Connecting to the course database",
+          "text": "Connect to the course MariaDB server with the username and password in Moodle under \"Week 1\". The server only works on the school network or through the school VPN.",
+          "keywords": [
+            "connect",
+            "server",
+            "vpn",
+            "password",
+            "access denied",
+            "yhteys"
+          ]
+        },
+        {
+          "id": "db-exam",
+          "title": "Databases exam",
+          "text": "The Databases exam is an online exam in Moodle on Thursday 15 April 2027. You can take it once between 9:00 and 21:00.",
+          "keywords": [
+            "exam",
+            "tentti",
+            "koe"
+          ]
+        },
+        {
+          "id": "db-late",
+          "title": "Late project submissions",
+          "text": "Late projects are accepted up to one week after the deadline, with the grade lowered by one. For illness and other reasons, the teacher decides case by case.",
+          "keywords": [
+            "late",
+            "extra days",
+            "more time",
+            "extension",
+            "lisäaika"
+          ]
+        }
+      ]
+    }
+  ]
+}

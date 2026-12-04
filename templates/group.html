@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ group.item.title }} · Teacher Inbox Helper{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('inbox') }}">← Back to inbox</a></p>
+
+<div class="two-col">
+  <section class="card">
+    <h2>{{ group.emails|length }} students asked: {{ group.item.title }}</h2>
+    <p class="muted">Course: {{ group.item.course_name }}</p>
+    {% for email in group.emails %}
+      <div class="mini-email">
+        <p class="meta"><strong>{{ email.from }}</strong> · {{ email.subject }}</p>
+        <p>{{ email.body }}</p>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <h2>One reply for all</h2>
+    {% if decision %}
+      <p class="tag {{ decision.status }}">{{ decision.status|status_label }} · {{ decision.decided_at }}</p>
+      {% if decision.final_text %}<div class="email-body">{{ decision.final_text }}</div>{% endif %}
+      {% if decision.status == 'rejected' %}
+        <p class="muted small">You chose not to use the draft. You can still write one reply for all.</p>
+        <form method="post" action="{{ url_for('new_group_reply', item_id=group.item.id) }}">
+          <button class="btn primary">Write a new reply</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <p class="label rules">Written from your course info, so the facts are correct. You can edit it before saving.</p>
+      <form method="post" action="{{ url_for('decide_group', item_id=group.item.id) }}">
+        <textarea name="reply" rows="13">{{ draft }}</textarea>
+        <div class="actions">
+          <button class="btn primary" name="action" value="approve">Save to email drafts</button>
+          <button class="btn ghost" name="action" value="reject">Don't use this draft</button>
+        </div>
+      </form>
+      <p class="muted small">This one reply answers all {{ group.emails|length }} emails. Post it in Moodle, or send it as BCC so students don't see each other's email addresses.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

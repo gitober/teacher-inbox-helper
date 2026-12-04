@@ -1,0 +1,15 @@
+<ul class="list">
+  {% for row in list %}
+  <li class="row">
+    <a class="row-main" href="{{ url_for('email_detail', email_id=row.email.id) }}">
+      <strong>{{ row.email.from }} <span class="course-tag {{ 'unclear' if not row.result.course_id }}">{{ course_names.get(row.result.course_id) or 'Course not clear' }}</span></strong>
+      <span>{{ row.result.summary }}</span>
+    </a>
+    <div class="row-tags">
+      {% if row.result.urgency == 'high' %}<span class="tag high" title="The email mentions &quot;{{ row.result.urgent_word }}&quot;">Urgent</span>{% endif %}
+      <span class="tag">{{ categories[row.result.category] }}</span>
+      {% if row.decision %}<span class="tag {{ row.decision.status }}">{{ row.decision.status|status_label }}</span>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Settings · Teacher Inbox Helper{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Settings</h1>
+    <p>Set up your courses here. The helper uses this to answer students and to spot urgent emails.</p>
+  </div>
+</div>
+
+<div class="guide">
+  <p><strong>There are 4 things to set up:</strong></p>
+  <ol>
+    <li><a href="#you">You</a>: your name for signing replies</li>
+    <li><a href="#students">Student emails</a>: which emails the helper may read</li>
+    <li><a href="#courses">Your courses</a>: each course and the answers its replies are built from</li>
+    <li><a href="#urgent">Urgent words</a>: words that move an email to the top</li>
+  </ol>
+  <p class="muted small">When you're done, click <strong>Save settings</strong> at the bottom.</p>
+</div>
+
+<form method="post" action="{{ url_for('settings_page') }}">
+  <section class="card" id="you">
+    <h2><span class="step">1</span> You</h2>
+    <label>Your name for signing replies <input name="teacher" value="{{ cfg.teacher }}" maxlength="80"></label>
+  </section>
+
+  <section class="card" id="students">
+    <h2><span class="step">2</span> Student emails</h2>
+    <p class="help">Only emails from these addresses go to the helper and the AI. Colleagues' emails and newsletters stay out.</p>
+    <label>Student email addresses end with
+      <input name="student_domains" value="{{ cfg.student_domains|default([])|join(', ') }}" placeholder="students.example.fi">
+    </label>
+    <p class="muted small">Write what comes after the @ sign. Separate several with commas. Leave it empty to let all emails through.</p>
+  </section>
+
+  <section class="card" id="courses">
+    <h2><span class="step">3</span> Your courses</h2>
+    <p class="help">All your courses share one inbox, and each email shows which course it's about. Click an item to open and edit it.</p>
+
+    {% for c in cfg.courses %}
+    <div class="course-card">
+      <input type="hidden" name="course_key" value="{{ c.id }}">
+      <div class="form-grid">
+        <label>Course name <input name="course_name" value="{{ c.name }}" maxlength="80" required></label>
+        <label>Words that point to this course
+          <input name="course_keywords" value="{{ c.keywords|default([])|join(', ') }}" placeholder="databases, sql, tietokanta">
+        </label>
+      </div>
+      <p class="muted small field-help">Separate with commas. If an email has these words, it goes under this course.</p>
+
+      <p class="sub-label">Course info: answers to common questions</p>
+      {% for item in c["items"] %}
+      <details class="item">
+        <summary>
+          <span class="item-title">{{ item.title }}</span>
+          {% if c.extension_item == item.id %}<span class="tag approved">Used for extension requests</span>{% endif %}
+        </summary>
+        <input type="hidden" name="item_course" value="{{ c.id }}">
+        <input type="hidden" name="item_id" value="{{ item.id }}">
+        <label>Title <input name="item_title" value="{{ item.title }}" maxlength="80" required></label>
+        <label>Answer the student gets <textarea name="item_text" rows="3" maxlength="600" required>{{ item.text }}</textarea></label>
+        <label>Words students might use <input name="item_keywords" value="{{ item.keywords|join(', ') }}"></label>
+        <p class="muted small field-help">Separate with commas. These help the helper find this answer when AI is off or unsure.</p>
+        <div class="item-options">
+          <label class="check"><input type="radio" name="ext__{{ c.id }}" value="{{ item.id }}" {{ 'checked' if c.extension_item == item.id }}> Use for extension requests</label>
+          <label class="check"><input type="checkbox" name="delete" value="{{ item.id }}"> Remove this item</label>
+        </div>
+      </details>
+      {% endfor %}
+
+      <details class="item new">
+        <summary><span class="item-title">+ Add a new item to {{ c.name }}</span></summary>
+        <input type="hidden" name="item_course" value="{{ c.id }}">
+        <input type="hidden" name="item_id" value="">
+        <label>Title <input name="item_title" maxlength="80" placeholder="Example: Project presentation day"></label>
+        <label>Answer the student gets <textarea name="item_text" rows="3" maxlength="600" placeholder="Example: The presentations are on Friday 9 April 2027 in room A1.23."></textarea></label>
+        <label>Words students might use <input name="item_keywords" placeholder="presentation, demo, esitys"></label>
+        <p class="muted small field-help">Separate with commas.</p>
+        <label class="check"><input type="radio" name="ext__{{ c.id }}" value="__new__"> Use for extension requests</label>
+      </details>
+
+      <div class="course-foot">
+        <label class="check"><input type="radio" name="ext__{{ c.id }}" value="" {{ 'checked' if not c.extension_item }}> No item for extension requests</label>
+        {% if cfg.courses|length > 1 %}
+          <label class="check"><input type="checkbox" name="course_delete" value="{{ c.id }}"> Remove this course</label>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+
+    <details class="item new add-course">
+      <summary><span class="item-title">+ Add a course</span></summary>
+      <input type="hidden" name="course_key" value="__newcourse">
+      <div class="form-grid">
+        <label>Course name <input name="course_name" maxlength="80" placeholder="Example: Software Testing"></label>
+        <label>Words that point to this course <input name="course_keywords" placeholder="testing, test, testaus"></label>
+      </div>
+      <p class="muted small field-help">Save first, then add the course info items to the new course.</p>
+    </details>
+
+    <div class="extension-help">
+      <p><strong>Extension requests:</strong> in each course, pick one item with <em>Use for extension requests</em>. When a student asks for more time, that rule is shown next to their email to help you decide. You still write the answer yourself.</p>
+    </div>
+  </section>
+
+  <section class="card" id="urgent">
+    <h2><span class="step">4</span> Urgent words</h2>
+    <p class="help">If an email has any of these words, it goes to the top of your inbox as urgent, and the helper shows which word it found. These work for all your courses.</p>
+    <textarea name="urgent_words" rows="3" aria-label="Urgent words">{{ cfg.urgent_words|join(', ') }}</textarea>
+    <p class="muted small">Separate the words with commas.</p>
+  </section>
+
+  <div class="save-bar">
+    <button class="btn primary">Save settings</button>
+    <span class="muted small">Saving sorts your emails from scratch next time, so they use the new settings.</span>
+  </div>
+</form>
+
+<section class="card test-data">
+  <h2>Test data</h2>
+  <div class="test-actions">
+    <form method="post" action="{{ url_for('restore_settings') }}">
+      <button class="btn ghost">Restore sample settings</button>
+    </form>
+    <span class="muted small">Puts the two sample courses, student emails and urgent words back.</span>
+  </div>
+  <div class="test-actions">
+    <form method="post" action="{{ url_for('reset') }}">
+      <button class="btn ghost">Reset test data</button>
+    </form>
+    <span class="muted small">Makes the inbox unsorted again and removes your saved drafts. Your settings stay.</span>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Email drafts · Teacher Inbox Helper{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Email drafts</h1>
+    <p class="muted">Replies you saved. In real use, these would be waiting in your Outlook drafts for you to send.</p>
+  </div>
+</div>
+
+{% if not saved %}
+  <div class="empty"><p>No saved replies yet.</p></div>
+{% else %}
+  {% for draft in saved %}
+  <section class="card">
+    <p class="meta"><strong>To:</strong> {{ draft.to }} · <strong>Subject:</strong> {{ draft.subject }} · <span class="muted">saved {{ draft.at }}</span></p>
+    <div class="email-body">{{ draft.text }}</div>
+    <div class="actions">
+      <form method="post" action="{{ url_for('edit_draft', kind=draft.kind, item_id=draft.id) }}">
+        <button class="btn">Edit again</button>
+      </form>
+      <form method="post" action="{{ url_for('remove_draft', kind=draft.kind, item_id=draft.id) }}"
+            onsubmit="return confirm('Remove this draft? The email goes back to your inbox, not answered yet.');">
+        <button class="btn ghost">Remove draft</button>
+      </form>
+    </div>
+  </section>
+  {% endfor %}
+{% endif %}
+{% endblock %}

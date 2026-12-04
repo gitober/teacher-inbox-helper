@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Inbox</h1>
+    <p class="muted">
+      {{ cfg.courses|length }} {{ 'course' if cfg.courses|length == 1 else 'courses' }} · {{ student_count }} student emails{% if left_out %} · {{ left_out|length }} non-student {{ 'email' if left_out|length == 1 else 'emails' }} skipped{% endif %}
+    </p>
+    {% if analysed and sorted_at %}<p class="muted small sorted-note">Sorted {{ sorted_at }}</p>{% endif %}
+  </div>
+  <form method="post" action="{{ url_for('analyse') }}"
+        {% if analysed %}onsubmit="return confirm('Sorting again removes your saved drafts. Continue?');"{% endif %}>
+    <button class="btn primary">{{ 'Sort my emails again' if analysed else 'Sort my emails' }}</button>
+  </form>
+</div>
+
+{% if not analysed %}
+  <div class="empty">
+    <p>Click <strong>Sort my emails</strong>. The helper finds questions your course info already answers and writes reply drafts for you to check.</p>
+  </div>
+  <section>
+    <h2>Unread</h2>
+    <ul class="list">
+      {% for row in rows %}
+      <li class="row">
+        <div class="row-main">
+          <strong>{{ row.email.from }}</strong>
+          <span>{{ row.email.subject }}</span>
+        </div>
+        <span class="muted small">{{ row.email.received }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% else %}
+  {% if groups %}
+  <section>
+    <h2>Answer once for everyone <span class="count">{{ groups|length }}</span></h2>
+    <p class="muted">Same question from several students, already in your course info.</p>
+    <ul class="list">
+      {% for group in groups %}
+      <li class="row">
+        <a class="row-main" href="{{ url_for('group_detail', item_id=group.item.id) }}">
+          <strong>{{ group.emails|length }} students asked: {{ group.item.title }} <span class="course-tag">{{ group.item.course_name }}</span></strong>
+          <span class="muted">{{ group.emails|map(attribute='from')|join(', ') }}</span>
+        </a>
+        {% if group.decision %}
+          <span class="tag {{ group.decision.status }}">{{ group.decision.status|status_label }}</span>
+        {% else %}
+          <a class="btn small" href="{{ url_for('group_detail', item_id=group.item.id) }}">See one reply for all</a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if needs_you %}
+  <section>
+    <h2>Needs your attention <span class="count">{{ needs_you|length }}</span></h2>
+    <p class="muted">Urgent, personal, or not in your course info.</p>
+    {% with list=needs_you %}{% include "_rows.html" %}{% endwith %}
+  </section>
+  {% endif %}
+
+  {% if others %}
+  <section>
+    <h2>Quick replies <span class="count">{{ others|length }}</span></h2>
+    <p class="muted">Your course info answers these.</p>
+    {% with list=others %}{% include "_rows.html" %}{% endwith %}
+  </section>
+  {% endif %}
+
+
+{% endif %}
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Try an email · Teacher Inbox Helper{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Try an email</h1>
+    <p><strong>Test how the helper reads an email.</strong> This is only a preview, so the reply can't be edited or saved here. Your real emails are handled in the Inbox.</p>
+    <p class="muted">Write a made-up student email. Please don't paste real emails.</p>
+  </div>
+</div>
+
+<div class="two-col">
+  <section class="card">
+    <form method="post"
+          onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = 'Reading the email…'; this.querySelector('.hint').textContent = 'This can take a few seconds.';">
+      <label>Student's name <input name="sender" placeholder="Test Student" value="{{ email.from if email else '' }}"></label>
+      <label>Subject <input name="subject" placeholder="Question about the course" value="{{ email.subject if email else '' }}"></label>
+      <label>Message <textarea name="body" rows="8" required placeholder="Hi, when is the exam retake?">{{ email.body if email else '' }}</textarea></label>
+      <div class="actions">
+        <button class="btn primary">See what the helper does</button>
+        <span class="muted small hint"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    {% if result %}
+      <h2>What the helper found</h2>
+      <ul class="facts">
+        <li><span>Course</span> {{ course_names.get(result.course_id) or 'Not clear from the email' }}</li>
+        <li><span>Topic</span> {{ categories[result.category] }}</li>
+        <li><span>How urgent</span>
+          {% if result.urgency == 'high' %}<strong class="urgent">Urgent:</strong> the email mentions "{{ result.urgent_word }}".
+          {% elif result.urgency == 'normal' %}Normal{% else %}Not urgent{% endif %}
+        </li>
+        <li><span>In short</span> {{ result.summary }}</li>
+        <li><span>Needs you?</span> {{ 'Yes' if result.needs_teacher else 'No, your course info answers it' }}</li>
+      </ul>
+      {% if result.note %}<p class="muted small">{{ result.note }}</p>{% endif %}
+      <p class="label rules">
+        {% if result.draft_source == 'course_info' %}Reply written from your course info, so the facts are correct.{% else %}Starter reply. In the inbox, you can add your answer or let AI write a personal reply.{% endif %}
+      </p>
+      <div class="email-body">{{ result.draft_reply }}</div>
+    {% else %}
+      <h2>Your course info</h2>
+      <p class="muted small">The helper answers from these. You can change them in <a href="{{ url_for('settings_page') }}">Settings</a>.</p>
+      {% for c in cfg.courses %}
+        <h3>{{ c.name }}</h3>
+        <ul class="facts">
+          {% for item in c["items"] %}<li><span>{{ item.title }}</span> {{ item.text }}</li>{% endfor %}
+        </ul>
+      {% endfor %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
