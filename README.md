@@ -106,8 +106,5 @@ Then open http://127.0.0.1:5000. With Ollama and a small model installed, the AI
 - Use a database instead of a local file, so several teachers could use it
 - Test with real teachers
 
-## About
-
-Built as a coding assignment for the Metropolia AI project student assistant application, with AI assistance (Claude) during development.
 
 © 2026 Birgitta Öberg. All rights reserved. This code is shared for viewing only and may not be copied or reused without permission.
